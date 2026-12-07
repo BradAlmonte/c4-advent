@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>C4 Advent Calendar — 24 Days. 24 Surprises.</title>
+<meta name="description" content="Concept mockup: the C4 Advent Calendar and three special edition holiday flavors.">
+<meta name="theme-color" content="#000000">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top" aria-label="C4 Advent">C4<span>Advent</span></a>
+    <nav>
+      <a href="#doors">Doors</a>
+      <a href="#special">Special Editions</a>
+      <a href="#shop">Shop</a>
+      <a href="#qr">QR</a>
+    </nav>
+    <a class="pill" href="#shop">Buy</a>
+  </div>
+  <div class="progress" id="progress"></div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-stage">
+    <canvas class="snow" id="snow-hero"></canvas>
+    <div class="hero-glow"></div>
+
+    <div class="hero-text" id="heroText">
+      <p class="eyebrow">C4 Energy presents</p>
+      <h1>24 days.<br><span class="grad">24 surprises.</span></h1>
+      <p class="sub">The C4 Advent Calendar. A new flavor behind every door, and three special edition holiday drops to finish.</p>
+    </div>
+
+    <figure class="hero-card" id="heroCard">
+      <img src="assets/box.webp" alt="C4 Advent Calendar box with cans popping out of the doors" width="742" height="960">
+    </figure>
+
+    <div class="hero-end" id="heroEnd">
+      <h2>Open a door.<br><span class="grad">Every day.</span></h2>
+    </div>
+
+    <div class="scroll-hint" id="hint"><span></span>Scroll</div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section class="stats">
+  <div class="wrap stats-grid">
+    <div data-reveal style="--d:0ms"><b class="count" data-to="24">0</b><span>Days</span></div>
+    <div data-reveal style="--d:120ms"><b class="count" data-to="24">0</b><span>Surprises</span></div>
+    <div data-reveal style="--d:240ms"><b class="count grad" data-to="3">0</b><span>Special edition<br>holiday flavors</span></div>
+  </div>
+</section>
+
+<!-- DOORS -->
+<section class="doors" id="doors">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>The calendar</p>
+    <h2 class="big" data-reveal style="--d:80ms">Pick a door.</h2>
+    <p class="lead" data-reveal style="--d:160ms">Tap any door to see what's inside. The last three are the ones everyone will be talking about.</p>
+
+    <div class="door-tools" data-reveal style="--d:200ms">
+      <div class="legend">
+        <i class="k can"></i>Energy drink
+        <i class="k pre"></i>Pre-workout
+        <i class="k spe"></i>Special edition
+      </div>
+      <button class="pill ghost" id="toggleAll" type="button">Open all</button>
+    </div>
+
+    <div class="door-grid" id="doorGrid"></div>
+  </div>
+</section>
+
+<!-- LINEUP -->
+<section class="lineup">
+  <div class="wrap center">
+    <h2 class="big" data-reveal>A new C4,<br><span class="grad">every day.</span></h2>
+  </div>
+  <figure class="lineup-card" data-scale>
+    <img src="assets/lineup.webp" alt="The full C4 Advent Calendar flavor lineup" width="960" height="540" loading="lazy">
+  </figure>
+</section>
+
+<!-- SPECIAL EDITIONS (pinned story) -->
+<section class="special" id="special">
+  <div class="special-stage" id="specialStage">
+    <canvas class="snow" id="snow-special"></canvas>
+
+    <div class="slide" data-i="0" data-theme="ginger">
+      <div class="slide-bg"></div>
+      <div class="slide-copy">
+        <p class="eyebrow">Day 22 · Limited edition</p>
+        <h2>Gingerbread<br>Cookie.</h2>
+        <p class="lead">C4 Sport pre-workout. Warm spice, whipped frosting, and a lift to get you through the cold.</p>
+        <ul class="facts"><li>Pre-workout</li><li>20 servings</li><li>NSF Certified for Sport</li></ul>
+      </div>
+      <div class="slide-img tilt"><img src="assets/gingerbread.webp" alt="C4 Sport Gingerbread Cookie pre-workout" width="756" height="960"></div>
+    </div>
+
+    <div class="slide" data-i="1" data-theme="candy">
+      <div class="slide-bg"></div>
+      <div class="slide-copy">
+        <p class="eyebrow">Day 23 · Limited edition</p>
+        <h2>Candy Cane<br>Rush.</h2>
+        <p class="lead">C4 Whey Protein with a cool peppermint finish. Recovery that tastes like the holidays.</p>
+        <ul class="facts"><li>25g protein</li><li>0g added sugar</li><li>130 calories</li></ul>
+      </div>
+      <div class="slide-img tilt round"><img src="assets/whey.webp" alt="C4 Whey Protein Candy Cane Rush" width="960" height="960"></div>
+    </div>
+
+    <div class="slide" data-i="2" data-theme="winter">
+      <div class="slide-bg"></div>
+      <div class="slide-copy">
+        <p class="eyebrow">Day 24 · Limited edition</p>
+        <h2>Winter<br>Wonderland.</h2>
+        <p class="lead">C4 Performance Energy in an icy snow-covered can. Zero sugar, 200mg caffeine, all the focus.</p>
+        <ul class="facts"><li>Zero sugar</li><li>200mg caffeine</li><li>16 fl oz</li></ul>
+      </div>
+      <div class="slide-img tilt round"><img src="assets/can.webp" alt="C4 Performance Energy Winter Wonderland can" width="960" height="960"></div>
+    </div>
+
+    <div class="dots" id="dots"><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- SHOP -->
+<section class="shop" id="shop">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Where the QR code lands</p>
+    <h2 class="big" data-reveal style="--d:80ms">Get the <span class="grad">holiday drops.</span></h2>
+    <p class="lead" data-reveal style="--d:160ms">Mock storefront for the pitch. Each button would send people to the real C4 store.</p>
+
+    <div class="cards">
+      <article class="card" data-reveal style="--d:0ms">
+        <div class="card-img dark"><img src="assets/box.webp" alt="" loading="lazy"></div>
+        <h3>C4 Advent Calendar</h3>
+        <p>24 days, 24 surprises, 3 special edition flavors.</p>
+        <a class="pill" href="https://www.c4energy.com" target="_blank" rel="noopener">Shop the calendar</a>
+      </article>
+      <article class="card" data-reveal style="--d:120ms">
+        <div class="card-img dark"><img src="assets/gingerbread.webp" alt="" loading="lazy"></div>
+        <h3>Gingerbread Cookie</h3>
+        <p>C4 Sport pre-workout. Limited edition.</p>
+        <a class="pill" href="https://www.c4energy.com" target="_blank" rel="noopener">Shop</a>
+      </article>
+      <article class="card" data-reveal style="--d:240ms">
+        <div class="card-img"><img src="assets/whey.webp" alt="" loading="lazy"></div>
+        <h3>Candy Cane Rush</h3>
+        <p>C4 Whey Protein. Limited edition.</p>
+        <a class="pill" href="https://www.c4energy.com" target="_blank" rel="noopener">Shop</a>
+      </article>
+      <article class="card" data-reveal style="--d:360ms">
+        <div class="card-img"><img src="assets/can.webp" alt="" loading="lazy"></div>
+        <h3>Winter Wonderland</h3>
+        <p>C4 Performance Energy. Zero sugar.</p>
+        <a class="pill" href="https://www.c4energy.com" target="_blank" rel="noopener">Shop</a>
+      </article>
+    </div>
+
+    <figure class="holiday" data-scale>
+      <img src="assets/holiday.webp" alt="Winter Wonderland, Gingerbread Cookie and Candy Cane Rush together" loading="lazy">
+    </figure>
+  </div>
+</section>
+
+<!-- QR -->
+<section class="qr" id="qr">
+  <div class="wrap qr-grid">
+    <div>
+      <p class="eyebrow" data-reveal>On the box</p>
+      <h2 class="big" data-reveal style="--d:80ms">Scan.<br><span class="grad">Open. Repeat.</span></h2>
+      <p class="lead" data-reveal style="--d:160ms">One code on the calendar packaging brings people straight here, to open today's door and grab the special editions.</p>
+      <a class="pill ghost" href="qr.html" data-reveal style="--d:240ms">Printable QR code</a>
+    </div>
+    <div class="qr-card" data-reveal style="--d:120ms">
+      <div id="qrBox" aria-label="QR code to this page"></div>
+      <span>Scan to open the calendar</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <p>Concept mockup for a class project. Not an official C4 or Cellucor website.</p>
+  <p>C4 and all product names and imagery belong to their respective owners.</p>
+</footer>
+
+<script src="js/qrcode.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
